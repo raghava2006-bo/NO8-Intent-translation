@@ -28,9 +28,15 @@
 **Known limits**
 - The parser refers free wording such as "Do not let guests reach...".
 - Denial-word and scope checks are not written yet.
+## 27 December 2026
 
-**AI assistance**
-- Claude helped write the code and tests. I ran them and checked the results.
+**Bug found and fixed**
+- Problem: "gpu lab , thursday" was refused because of the space before the comma.
+- Cause: the parser kept the extra space, so the name did not match the directory.
+- Fix: added `text.strip()` to `official_name()` in `src/baseline.py`.
+- Result: the request is now accepted, and all 8 tests pass.
+
+
 
 **Next (27 December)**
 - 40 development requests, remaining checks, README and architecture notes.
