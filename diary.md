@@ -40,3 +40,4 @@
 
 **Next (27 December)**
 - 40 development requests, remaining checks, README and architecture notes.
+- Failures : "the baseline can't read a list of days".
