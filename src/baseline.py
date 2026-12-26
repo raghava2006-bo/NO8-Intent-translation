@@ -32,6 +32,7 @@ def parse_days(text):
 
 def official_name(text, names):
     """Use the directory's spelling if the name is known; otherwise keep the text."""
+    text = text.strip()
     return next((name for name in names if name.lower() == text.lower()), text)
 
 
