@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "note": "Fictional university. No real names, addresses or systems.",
+  "groups": ["CSE students", "AIML students", "final-year AIML students", "visiting faculty", "robotics staff", "guests", "hostel residents", "e-sports club"],
+  "destinations": {
+    "library portal": "https",
+    "exam server": "https",
+    "GPU lab": "ssh",
+    "coding server": "ssh",
+    "journal access": "https",
+    "gaming sites": "https"
+  }
+}

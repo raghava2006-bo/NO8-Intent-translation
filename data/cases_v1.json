@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "normal-01",
+      "kind": "normal",
+      "request": "Allow CSE students to reach the library portal, Monday 09:00–17:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "allow",
+          "source_group": "CSE students",
+          "destination": "library portal",
+          "service": "https",
+          "days": ["Mon"],
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "exceptions": []
+        },
+        "reasons": []
+      }
+    },
+    {
+      "id": "failure-01",
+      "kind": "failure",
+      "request": "Allow robotics staff to reach Orion, Monday 09:00–12:00",
+      "expected": {"decision": "REFER", "contract": null, "reasons": ["unknown_destination: Orion"]}
+    },
+    {
+      "id": "boundary-01",
+      "kind": "boundary",
+      "request": "Allow CSE students to reach the library portal, Monday 09:00–09:00",
+      "expected": {"decision": "REFER", "contract": null, "reasons": ["start_not_before_end: 09:00-09:00"]}
+    }
+  ]
+}
