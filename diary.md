@@ -80,3 +80,34 @@
 
 **Next (28 December)**
 - Connect Qwen2.5-1.5B and Gemma-2-2B and write the scoring script.
+
+### 27 December 2026, second mentor review (late evening)
+
+**Mentor's result**
+- The mentor reran commit fff8dfd: 28 tests passed, 31 valid contracts passed, 25/40 unchanged.
+- Three gaps remained in the checks: an added condition, a known group with an unknown
+  group, and denial wording such as "off limits".
+
+**Done**
+- The checks now refer any request with a word outside a fixed list, and any request with
+  more than one denial word or no action word.
+- Saved the mentor's three examples, similar ones and valid controls in
+  `tests/test_unsupported.py`. They failed on the old checks and pass now.
+- Tried to break the new checks before uploading and found five more flaws: words in
+  another script were ignored, "No, allow guests", "must use" read as permission, access
+  "from" the portal, and "can still not". Each one is fixed and has a test.
+- `python -m unittest -v`: 39 tests ran, all passed. Development result is still 25/40.
+- Mutations missed: still 0 of 781. These are changed copies of 31 valid contracts, not
+  781 independent requests.
+- Cost: in a quick trial of 10 new, clear requests, 4 were refused.
+
+**Corrections**
+- My email said 20 assisted requests. The correct number is 33 of 40.
+- README no longer says the baseline is safe. It says no wrong acceptance was observed on
+  the 40 development requests.
+
+**AI assistance**
+- Claude wrote this fix (`src/checks.py`), the new tests, the trial requests, the document
+  changes and this entry, and found the five extra flaws.
+- My verification: I ran the tests myself after the first fix and they passed. The five
+  extra fixes were made after that run.

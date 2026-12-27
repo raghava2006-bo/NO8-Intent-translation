@@ -91,7 +91,8 @@ Capital letters and extra spaces do not matter. Anything else is referred as
 | `unknown_group`, `unknown_destination`, `unknown_exception` | The name is not in the directory |
 | `start_not_before_end` | The start time is the same as or later than the end time |
 | `action_mismatch` | Denial words in the request do not match the action |
-| `action_unclear` | The request has two denial words together, such as "do not block" |
+| `action_unclear` | The action cannot be read safely, such as two denial words, "No, allow guests" or "must use" |
+| `unsupported_wording` | The request has a word outside the allowed list in `src/checks.py` |
 | `wrong_service` | The service is not the one the directory gives for the destination |
 | `service_mismatch` | The request names a different service |
 | `days_mismatch`, `time_mismatch` | The contract has different days or times from the request |
@@ -112,13 +113,20 @@ Capital letters and extra spaces do not matter. Anything else is referred as
 - **No randomness in the baseline.** The same input always gives the same output.
 - **Standard library only.** The project can be run without installing packages.
 
+## What the checks read for themselves
+
+The checks read the action, groups, place, days and times from the request again, using
+fixed rules. So a better score after the checks comes partly from this second reading,
+not only from the translator. Results must report both parts separately.
+
 ## Limits of the checks
 
 - They are word and pattern rules, not complete semantic verification.
-- Unknown names or conditions that the contract leaves out are not noticed, such as
-  "and the chess club" or "if they have a pass".
+- Any word outside a fixed list causes a referral. This stops conditions, unknown groups
+  and unlisted denial words, but it also refuses some clear requests, such as "Make the
+  library portal available to guests".
 - Days and times in unusual wording are referred, even when a person would understand.
-- Denial words come from a fixed list. Other ways of saying no can be missed.
+- Allowed words used in an unexpected way can still be misread.
 - A name must use the directory's words. "Library" alone does not match
   "library portal".
 - A window that crosses midnight, such as 22:00-02:00, is referred.

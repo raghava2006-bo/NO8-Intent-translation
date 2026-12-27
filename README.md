@@ -18,7 +18,7 @@ How many wrong contracts do hard semantic checks stop?
 | --- | --- |
 | Contract schema, baseline parser and semantic checks | Done |
 | 3 first cases and 40 development requests | Done |
-| Automated tests | 28, all passing |
+| Automated tests | 39, all passing |
 | Qwen2.5-1.5B and Gemma-2-2B | Not connected yet (planned 28 December) |
 | 80 reserved test requests | Not written yet (planned 29 December) |
 
@@ -64,8 +64,8 @@ These results are preliminary. The final evaluation uses separate requests.
 | Wrong contracts accepted | 0/40 |
 
 The controlled requests were written to fit the parser's grammar, so 20/20 is
-expected. The baseline is safe but refuses free wording that a person would
-understand.
+expected. No wrong acceptance was observed on these 40 development requests.
+The baseline refuses free wording that a person would understand.
 
 ## Data
 

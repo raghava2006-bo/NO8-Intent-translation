@@ -26,11 +26,11 @@ Full results: `outputs/baseline_dev_v1.json`.
 ## Limits of the checks
 
 - These are word and pattern rules, not complete semantic verification.
-- An unknown group next to a known one is missed: "Allow guests and the chess club"
-  can become a contract for guests only.
-- Conditions are missed, such as "if they have a pass".
-- Only listed denial words are recognised. "Guests are barred from the exam server"
-  and "off limits to guests" are not seen as denials.
+- Any word outside a fixed list causes a referral. In a quick trial of 10 new, clear
+  requests, 4 were refused, for example "Make the library portal available to guests".
+- Allowed words used in an unexpected way can still be misread. A question such as "Do
+  guests need the library portal" can pass as an allow rule, and "in the final year" can
+  be read as part of a group name.
 - A window that crosses midnight, such as 22:00-02:00, is referred.
 
 ## Limits of the data
@@ -38,9 +38,9 @@ Full results: `outputs/baseline_dev_v1.json`.
 - Controlled requests were written to fit the parser, so 20/20 is expected.
 - 33 of the 40 requests were generated with Claude, so they may be less varied than
   real requests.
-- The checks and mutation tests use the same requests the checks were written for, so
-  catching every tested mutation does not show how they do on new requests. Only the reserved requests
-  can give a fair result.
+- The 781 mutations are changed copies of 31 valid contracts, not 781 independent
+  requests. The checks were written for the same requests, so catching all of them does
+  not show how the checks do on new requests. Only the reserved requests can show that.
 - Expected answers have not been checked by a second person yet (planned by 30 December).
 
 ## Not done yet

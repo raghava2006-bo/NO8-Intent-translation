@@ -8,16 +8,13 @@ These checks catch the mistakes listed here. They do not prove a contract is cor
 """
 import re
 
-from src.when import DAY, read_days, read_times
+from src.when import CLOCK, DAY, DURATION, read_days, read_times
 
-NOT = r"(?:\b(?:not|never|cannot|no longer)|n['\u2019]t)"
 DENIAL = re.compile(
     r"\b(deny|denied|block|blocked|ban|banned|stop|prevent|forbid|refuse|no|not|never|cannot)\b"
     r"|n['\u2019]t\b|\bcut off\b|\bkeep\b.*\b(off|out|away)\b", re.IGNORECASE)
-# "Do not block guests" says two opposite things to a word list, so it is referred.
-DOUBLE_DENIAL = re.compile(
-    NOT + r"\s+(?:be\s+)?(?:deny|denied|block|blocked|ban|banned|stop|prevent|forbid|refuse)\b",
-    re.IGNORECASE)
+# "No, allow guests": the denial word stands alone, so its meaning is not certain.
+LONE_DENIAL = re.compile(r"\b(?:no|not|never|stop)\s*(?:[,.;:!?]|$)", re.IGNORECASE)
 
 # Where the request names an exception. A clause runs to the next comma or full stop.
 EXCEPTION = re.compile(r"\b(?:except|excluding|apart from|other than|but not)\b[^,.;]*",
@@ -29,6 +26,20 @@ STILL_ALLOWED = re.compile(r"\b(?:though|although|but)\b[^,.;]*\b(?:can|may)\s+s
 UNCLEAR_JOIN = re.compile(r"\b(?:but|though|although|unless|while|whereas|however)\b",
                           re.IGNORECASE)
 SERVICES = {"https", "http", "ssh", "ftp", "telnet", "rdp"}
+
+# The only words the checks understand, besides names, days and times. A request with any
+# other word may hold a condition, an unknown group or a new way of saying no, so it is
+# referred. Do not add a word here unless a contract can express what it means.
+ALLOWING = set("""allow allowed let give grant granted permit permitted enable open use access
+    reach enter get can could may should need needs""".split())
+KNOWN_WORDS = ALLOWING | set("""
+    deny denied block blocked ban banned stop prevent forbid refuse no not never cannot
+    don't doesn't can't couldn't shouldn't mustn't won't isn't aren't
+    do does must will would be is are able please you we
+    a an the to into onto of on in at for from between and using it
+    who their just still though although but
+    except excluding apart other than
+    every each week day everyday daily weekday weekdays weekend weekends""".split())
 
 
 def semantic_errors(contract, directory):
@@ -58,6 +69,21 @@ def names_in(text, names):
     return [name for name in found if not any(words(name) < words(other) for other in found)]
 
 
+def other_words(contract, request, directory):
+    """Words left after taking out names, days and times."""
+    text = request.lower().replace("\u2019", "'")
+    for pattern in (CLOCK, DURATION, re.compile(rf"\b{DAY}\b")):
+        text = pattern.sub(" ", text)
+    text = re.sub(r"\bset (?:it|this|that) up\b", " ", text)
+    # "cut off" and "keep ... off" are understood as phrases; "off" alone is not.
+    text = re.sub(r"\bcut off\b", " ", text)
+    text = re.sub(r"\bkeep\b(.*?)\b(?:off|out|away)\b", r" \1 ", text)
+    names = [contract["source_group"], contract["destination"], *contract["exceptions"],
+             *names_in(request, directory["groups"]), *names_in(request, directory["destinations"])]
+    found = set(re.findall(r"[^\W_]+(?:'[a-z]+)?", text))
+    return found - set().union(*(words(name) for name in names))
+
+
 def split_exceptions(request):
     """Split a request into its main rule and its exception clauses."""
     clauses = []
@@ -74,9 +100,12 @@ def wording_errors(contract, request, directory):
         contract["source_group"], contract["destination"], contract["exceptions"])
 
     # 1. Denial words must match the action.
-    says_no = DENIAL.search(main) is not None
-    if DOUBLE_DENIAL.search(main):
-        errors.append("action_unclear: request has two denial words together")
+    denials = DENIAL.findall(main)
+    says_no = len(denials) > 0
+    if len(denials) > 1:
+        errors.append("action_unclear: request has more than one denial word")
+    elif LONE_DENIAL.search(main):
+        errors.append("action_unclear: a denial word stands alone")
     elif says_no and contract["action"] == "allow":
         errors.append("action_mismatch: request has a denial word but action is allow")
     elif not says_no and contract["action"] == "deny":
@@ -110,8 +139,9 @@ def wording_errors(contract, request, directory):
         has_day = re.search(rf"\b{DAY}\b", clause, re.IGNORECASE)
         if not names_in(clause, directory["groups"]) and not has_day:
             errors.append("exception_unclear: no known group or day after the exception word")
-        if STILL_ALLOWED.search(clause) and contract["action"] == "allow":
-            errors.append("exception_unclear: 'can still' does not fit an allow rule")
+        if STILL_ALLOWED.search(clause) and (contract["action"] == "allow"
+                                             or DENIAL.search(clause)):
+            errors.append("exception_unclear: 'can still' does not fit this rule")
     if UNCLEAR_JOIN.search(main):
         errors.append("exception_unclear: the request joins two rules")
 
@@ -121,6 +151,19 @@ def wording_errors(contract, request, directory):
             errors.append(f"destination_left_out: {name}")
     for service in sorted(in_request & SERVICES - {contract["service"]}):
         errors.append(f"service_mismatch: request says {service}")
+
+    # 6. Every other word must be one the checks understand.
+    others = other_words(contract, request, directory)
+    if not says_no and not others & ALLOWING:
+        errors.append("action_unclear: request has no allow or denial word")
+    if not says_no and "must" in others:
+        errors.append("action_unclear: 'must' is a duty, not permission")
+    if not says_no and re.search(rf"\bfrom\s+(?:the\s+)?{re.escape(place)}\b", request,
+                                 re.IGNORECASE):
+        errors.append("action_unclear: access from the destination, not to it")
+    unknown = sorted(others - KNOWN_WORDS - SERVICES)
+    if unknown:
+        errors.append(f"unsupported_wording: {', '.join(unknown)}")
     return errors
 
 
