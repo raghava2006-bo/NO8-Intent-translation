@@ -59,7 +59,7 @@
   (677b490) corrected the labels.
 
 **AI assistance**
-- Claude wrote 33 of the 40 requests and their expected answers, the new checks and tests,
+- Claude wrote 20 of the 40 requests and their expected answers, the new checks and tests,
   the two helper scripts, and drafts of the documents and this entry.
 
 **After mentor feedback (evening)**
