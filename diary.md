@@ -41,3 +41,42 @@
 **Next (27 December)**
 - 40 development requests, remaining checks, README and architecture notes.
 - Failures : "the baseline can't read a list of days".
+
+### 27 December 2026, continued
+
+**Done**
+- Completed 40 development requests with expected answers.
+- Added checks for denial words, names and left-out groups.
+- Added the README, architecture and known-failures documents.
+
+**Commands and actual results**
+- `python run.py`: 3/3 cases match.
+- `python run.py --cases dev_v1.json`: 25/40 match (controlled 20/20, free 5/20).
+- `python -m unittest -v`: 16 tests ran, all passed.
+
+**Problem**
+- Commit 58bf450 labelled 32 of Claude's requests as written by me. The next commit
+  (677b490) corrected the labels.
+
+**AI assistance**
+- Claude wrote 33 of the 40 requests and their expected answers, the new checks and tests,
+  the two helper scripts, and drafts of the documents and this entry.
+
+**After mentor feedback (evening)**
+- My mentor found that the checks accepted wrong days, times and services, invented
+  exceptions, and swapped source and exception groups.
+- Fixed these and added mutation tests, malformed-contract tests and the mentor's cases.
+- Broken contracts missed by the checks: 169 of 781 before, 0 of 781 after. The checks were
+  written for these same requests, so this does not show how they do on new ones.
+- Also found and fixed: a contract listing the same exception twice was accepted.
+- `python -m unittest -v`: 28 tests ran, all passed (16 before).
+- `python run.py`: 3/3. `python run.py --cases dev_v1.json`: still 25/40.
+- Still missed: "barred", "off limits", an unknown group next to a known one, and
+  conditions such as "if they have a pass". See `docs/known-failures.md`.
+- AI assistance: Claude wrote these fixes and tests (`src/when.py`, `src/checks.py`,
+  `src/schema.py`, `src/workflow.py`, `tests/`) and updated the documents.
+- My verification: I ran `python -m unittest -v` myself (28 tests, OK) and opened
+  `tests/test_mutations.py` to look at the mutation tests.
+
+**Next (28 December)**
+- Connect Qwen2.5-1.5B and Gemma-2-2B and write the scoring script.

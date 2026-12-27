@@ -18,7 +18,7 @@ How many wrong contracts do hard semantic checks stop?
 | --- | --- |
 | Contract schema, baseline parser and semantic checks | Done |
 | 3 first cases and 40 development requests | Done |
-| Automated tests | 16, all passing |
+| Automated tests | 28, all passing |
 | Qwen2.5-1.5B and Gemma-2-2B | Not connected yet (planned 28 December) |
 | 80 reserved test requests | Not written yet (planned 29 December) |
 
@@ -86,5 +86,6 @@ generated with Claude. The `written_by` field records this for each request.
 | `tests/` | Automated tests |
 | `outputs/` | Saved expected and actual results |
 | `docs/architecture.md` | Workflow, contract fields and design decisions |
+| `docs/known-failures.md` | What does not work yet, with examples |
 | `docs/work-plan.pdf` | Individual work plan |
 | `diary.md` | Daily project diary, including use of AI assistance |

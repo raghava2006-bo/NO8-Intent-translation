@@ -28,6 +28,7 @@ def schema_errors(contract):
         if not isinstance(contract[field], str) or not TIME.fullmatch(contract[field]):
             errors.append(f"schema: {field} must be HH:MM")
     exceptions = contract["exceptions"]
-    if not isinstance(exceptions, list) or any(not isinstance(e, str) for e in exceptions):
-        errors.append("schema: exceptions must be a list of text")
+    if (not isinstance(exceptions, list) or any(not isinstance(e, str) for e in exceptions)
+            or len(set(exceptions)) != len(exceptions)):
+        errors.append("schema: exceptions must be a list of unique text")
     return errors

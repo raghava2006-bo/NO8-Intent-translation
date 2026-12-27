@@ -1,6 +1,6 @@
 # Architecture and contract schema
 
-A request passes through one translator and three checks. If any step fails, the
+A request passes through one translator, a schema check and semantic checks. If any step fails, the
 request is referred to a person with a reason. Nothing is guessed.
 
 ```mermaid
@@ -8,9 +8,9 @@ flowchart TD
     A[English request] --> B[Translator: baseline parser]
     B -->|contract| C{Schema valid?}
     B -->|cannot translate| R[REFER with reason]
-    C -->|yes| D{Names exist and start before end?}
+    C -->|yes| D{Names exist, service correct, start before end?}
     C -->|no| R
-    D -->|yes| E{Contract matches the request wording?}
+    D -->|yes| E{Contract matches the action, groups, place, days and times in the request?}
     D -->|no| R
     E -->|yes| F[ACCEPT with contract]
     E -->|no| R
@@ -26,6 +26,7 @@ reasons are reported together.
 | `src/baseline.py` | Turns a request into a contract using one fixed grammar |
 | `src/schema.py` | Checks that the contract has the right fields and formats |
 | `src/checks.py` | Checks that the contract makes sense and matches the request |
+| `src/when.py` | Reads the days and times in a request, or says they are unclear |
 | `src/workflow.py` | Runs the steps in order and returns ACCEPT or REFER |
 | `run.py` | Runs saved cases, compares them with expected answers, saves results |
 
@@ -90,6 +91,15 @@ Capital letters and extra spaces do not matter. Anything else is referred as
 | `unknown_group`, `unknown_destination`, `unknown_exception` | The name is not in the directory |
 | `start_not_before_end` | The start time is the same as or later than the end time |
 | `action_mismatch` | Denial words in the request do not match the action |
+| `action_unclear` | The request has two denial words together, such as "do not block" |
+| `wrong_service` | The service is not the one the directory gives for the destination |
+| `service_mismatch` | The request names a different service |
+| `days_mismatch`, `time_mismatch` | The contract has different days or times from the request |
+| `days_unclear`, `time_unclear` | The days or times in the request cannot be read safely |
+| `wrong_role` | A main group is used as an exception, or the reverse |
+| `exception_not_in_request` | The contract has an exception the request does not make |
+| `exception_unclear` | The request has an exception or a second rule that cannot be read safely |
+| `destination_left_out` | The request mentions a second destination |
 | `name_not_in_request` | The contract contains a name the request does not mention |
 | `group_left_out` | The request mentions a group that the contract leaves out |
 
@@ -104,8 +114,10 @@ Capital letters and extra spaces do not matter. Anything else is referred as
 
 ## Limits of the checks
 
-- They do not compare days, times or service with the request, so a valid but
-  wrong day, time or service is not caught.
+- They are word and pattern rules, not complete semantic verification.
+- Unknown names or conditions that the contract leaves out are not noticed, such as
+  "and the chess club" or "if they have a pass".
+- Days and times in unusual wording are referred, even when a person would understand.
 - Denial words come from a fixed list. Other ways of saying no can be missed.
 - A name must use the directory's words. "Library" alone does not match
   "library portal".
