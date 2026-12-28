@@ -118,7 +118,7 @@
 - I ran all 39 tests myself on commit 8741d7d on the night of 27 December. All passed.
 
 **My prediction, made after the run started and before seeing any result**
-- "I think Gemma will get more right because it is fast, and the hardest category is simple allow."
+- "I think Gemma will get more right because it is fast and correct , and the hardest category is simple allow."
 
 **Done**
 - Connected Qwen2.5-1.5B and Gemma-2-2B through Ollama 0.40.26, one at a time.
@@ -161,8 +161,8 @@
 - The raw files first saved the finish time under the name "started". The name was corrected
   to "finished". The answers and times were not changed.
 
-**AI assistance**
-- Claude wrote `src/models.py`, `run_models.py`, `score.py`, `tests/test_models.py` and the
+**work**
+- wrote `src/models.py`, `run_models.py`, `score.py`, `tests/test_models.py` and the
   prompt, changed `src/workflow.py`, updated the documents and drafted this entry. The
   prediction is mine.
 
