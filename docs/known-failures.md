@@ -43,7 +43,18 @@ Full results: `outputs/baseline_dev_v1.json`.
   not show how the checks do on new requests. Only the reserved requests can show that.
 - Expected answers have not been checked by a second person yet (planned by 30 December).
 
+## Model failures (28 December 2026)
+
+Before the checks, Qwen accepted 9 wrong contracts and Gemma 13. The checks stopped all of
+them. Every raw answer is in `outputs/raw_*_dev_v1.json`.
+
+- Both models usually accepted names that are not in the directory, such as "x-gen lab".
+- Both got the end time wrong for "3:30 pm for 90 minutes".
+- Both got the days wrong for "weekdays except Wednesday".
+- Qwen answered deny to "Can guests use the library portal on Saturday...?".
+- Gemma invented a group and times for "Give them access to the server tomorrow".
+- After the checks, Qwen still refused 3 of 30 clear requests and Gemma 5 of 30.
+
 ## Not done yet
 
-- Qwen2.5-1.5B and Gemma-2-2B are not connected.
 - The 80 reserved requests are not written.

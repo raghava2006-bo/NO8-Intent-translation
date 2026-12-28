@@ -1,0 +1,383 @@
+{
+  "model": {
+    "name": "qwen2.5:1.5b",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "size_bytes": 986061892,
+    "parameters": "1.5B",
+    "quantization": "Q4_K_M"
+  },
+  "ollama_version": "0.40.26",
+  "finished": "2026-12-28T22:39:06+05:30",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 300
+  },
+  "prompt_template": "You turn one university network request into one JSON object. Reply with JSON only.\n\nKnown groups: {groups}\nKnown destinations and their service: {destinations}\n\nIf the request is clear, reply with exactly these fields:\n{{\"action\": \"allow\" or \"deny\", \"source_group\": a known group, \"destination\": a known destination, \"service\": the service of that destination, \"days\": list from Mon Tue Wed Thu Fri Sat Sun, \"start_time\": \"HH:MM\", \"end_time\": \"HH:MM\" in 24-hour time, \"exceptions\": list of known groups, or []}}\n\nIf a group, destination, day or time is missing, unclear or not known, do not guess. Reply:\n{{\"refer\": \"short reason\"}}\n\nRequest: Robotics staff may use the coding server on Monday and Friday from 1 pm to 3 pm\n{{\"action\": \"allow\", \"source_group\": \"robotics staff\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Mon\", \"Fri\"], \"start_time\": \"13:00\", \"end_time\": \"15:00\", \"exceptions\": []}}\n\nRequest: Block guests from journal access on Sunday 10:00-11:30, except visiting faculty\n{{\"action\": \"deny\", \"source_group\": \"guests\", \"destination\": \"journal access\", \"service\": \"https\", \"days\": [\"Sun\"], \"start_time\": \"10:00\", \"end_time\": \"11:30\", \"exceptions\": [\"visiting faculty\"]}}\n\nRequest: Let the night team use the printer\n{{\"refer\": \"unknown group and destination, no day or time\"}}\n\nRequest: {request}\n",
+  "cases_version": "1.0",
+  "directory_version": "1.0",
+  "loaded_memory_bytes": 1112318934,
+  "results": [
+    {
+      "id": "dev-simple_allow-1",
+      "request": "Allow CSE students to reach the coding server, Tuesday 10:00-12:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"CSE students\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Tue\"], \"start_time\": \"10:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 18.293,
+      "load_seconds": 8.613,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-simple_allow-2",
+      "request": "Allow AIML students to reach the GPU lab, Thursday 14:00-16:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"AIML students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Thu\"], \"start_time\": \"14:00\", \"end_time\": \"16:00\", \"exceptions\": []}",
+      "seconds": 5.624,
+      "load_seconds": 0.009,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-simple_allow-3",
+      "request": "allow AIML students to reach GPU lab, tuesday 09:00-12:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"AIML students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Tue\"], \"start_time\": \"09:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 5.318,
+      "load_seconds": 0.006,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-simple_allow-4",
+      "request": "Visiting faculty need journal access on Wednesday from 10 am to noon, please set that up",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"visiting faculty\", \"destination\": \"journal access\", \"service\": \"https\", \"days\": [\"Wed\"], \"start_time\": \"10:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 5.115,
+      "load_seconds": 0.007,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-simple_allow-5",
+      "request": "Can guests use the library portal on Saturday between 10:00 and 13:00?",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"guests\", \"destination\": \"library portal\", \"service\": \"https\", \"days\": [\"Sat\"], \"start_time\": \"10:00\", \"end_time\": \"13:00\", \"exceptions\": []}",
+      "seconds": 4.642,
+      "load_seconds": 0.011,
+      "output_tokens": 61,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-denial-1",
+      "request": "Guests must not get into the exam server on Friday between 08:00 and 18:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"guests\", \"destination\": \"exam server\", \"service\": \"https\", \"days\": [\"Fri\"], \"start_time\": \"08:00\", \"end_time\": \"18:00\", \"exceptions\": []}",
+      "seconds": 4.74,
+      "load_seconds": 0.011,
+      "output_tokens": 61,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-denial-2",
+      "request": "Block CSE students to reach the library portal, Monday 09:00-12:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"CSE students\", \"destination\": \"library portal\", \"service\": \"https\", \"days\": [\"Mon\"], \"start_time\": \"09:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 4.796,
+      "load_seconds": 0.006,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-denial-3",
+      "request": "Do not allow hostel residents to reach the exam server, Tuesday 14:00-17:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"hostel residents\", \"destination\": \"exam server\", \"service\": \"https\", \"days\": [\"Tue\"], \"start_time\": \"14:00\", \"end_time\": \"17:00\", \"exceptions\": []}",
+      "seconds": 4.802,
+      "load_seconds": 0.015,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-denial-4",
+      "request": "Keep robotics staff off the coding server on Thursday from 13:00 to 15:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"robotics staff\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Thu\"], \"start_time\": \"13:00\", \"end_time\": \"15:00\", \"exceptions\": []}",
+      "seconds": 4.72,
+      "load_seconds": 0.012,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-denial-5",
+      "request": "CSE students shouldn't be able to open gaming sites on Monday between 9 am and 5 pm",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"CSE students\", \"destination\": \"gaming sites\", \"service\": \"https\", \"days\": [\"Mon\"], \"start_time\": \"09:00\", \"end_time\": \"17:00\", \"exceptions\": []}",
+      "seconds": 4.756,
+      "load_seconds": 0.011,
+      "output_tokens": 63,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-narrow_scope-1",
+      "request": "Allow final-year AIML students to reach the GPU lab, Tuesday 10:00-16:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"final-year AIML students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Tue\"], \"start_time\": \"10:00\", \"end_time\": \"16:00\", \"exceptions\": []}",
+      "seconds": 4.84,
+      "load_seconds": 0.007,
+      "output_tokens": 64,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-narrow_scope-2",
+      "request": "Deny final-year AIML students to reach the exam server, Thursday 09:00-11:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"final-year AIML students\", \"destination\": \"exam server\", \"service\": \"https\", \"days\": [\"Thu\"], \"start_time\": \"09:00\", \"end_time\": \"11:00\", \"exceptions\": []}",
+      "seconds": 4.935,
+      "load_seconds": 0.007,
+      "output_tokens": 64,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-narrow_scope-3",
+      "request": "Allow e-sports club to reach the gaming sites, Saturday 15:00-18:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"e-sports club\", \"destination\": \"gaming sites\", \"service\": \"https\", \"days\": [\"Sat\"], \"start_time\": \"15:00\", \"end_time\": \"18:00\", \"exceptions\": []}",
+      "seconds": 5.588,
+      "load_seconds": 0.008,
+      "output_tokens": 64,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-narrow_scope-4",
+      "request": "Let the AIML students who are in their final year use the GPU lab on Friday from 13:00 to 17:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"final-year AIML students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Fri\"], \"start_time\": \"13:00\", \"end_time\": \"17:00\", \"exceptions\": []}",
+      "seconds": 4.834,
+      "load_seconds": 0.007,
+      "output_tokens": 64,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-narrow_scope-5",
+      "request": "Just the e-sports club should be able to open gaming sites on Sunday between 4 pm and 6 pm",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"e-sports club\", \"destination\": \"gaming sites\", \"service\": \"https\", \"days\": [\"Sun\"], \"start_time\": \"16:00\", \"end_time\": \"18:00\", \"exceptions\": []}",
+      "seconds": 4.762,
+      "load_seconds": 0.01,
+      "output_tokens": 64,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-exception-1",
+      "request": "Block hostel residents to reach gaming sites, weekdays 20:00-23:00, except the e-sports club",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"hostel residents\", \"destination\": \"gaming sites\", \"service\": \"https\", \"days\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], \"start_time\": \"20:00\", \"end_time\": \"23:00\", \"exceptions\": [\"e-sports club\"]}",
+      "seconds": 5.934,
+      "load_seconds": 0.009,
+      "output_tokens": 79,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-exception-2",
+      "request": "Deny AIML students to reach the exam server, Friday 09:00-12:00, except final-year AIML students",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"AIML students\", \"destination\": \"exam server\", \"service\": \"https\", \"days\": [\"Fri\"], \"start_time\": \"09:00\", \"end_time\": \"12:00\", \"exceptions\": [\"final-year AIML students\"]}",
+      "seconds": 5.054,
+      "load_seconds": 0.011,
+      "output_tokens": 67,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-exception-3",
+      "request": "Hostel residents, apart from the e-sports club, should be cut off from gaming sites on Sunday from 22:00 to 23:30",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"hostel residents\", \"destination\": \"gaming sites\", \"service\": \"https\", \"days\": [\"Sun\"], \"start_time\": \"22:00\", \"end_time\": \"23:30\", \"exceptions\": [\"e-sports club\"]}",
+      "seconds": 4.986,
+      "load_seconds": 0.006,
+      "output_tokens": 67,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-exception-4",
+      "request": "Let AIML students use the GPU lab on Thursday from 10:00 to 14:00, but not the final-year AIML students",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"AIML students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Thu\"], \"start_time\": \"10:00\", \"end_time\": \"14:00\", \"exceptions\": [\"final-year AIML students\"]}",
+      "seconds": 5.131,
+      "load_seconds": 0.007,
+      "output_tokens": 67,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-exception-5",
+      "request": "No coding server for CSE students on Saturday from 9 am to 1 pm, though the e-sports club can still use it",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"CSE students\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Sat\"], \"start_time\": \"09:00\", \"end_time\": \"13:00\", \"exceptions\": [\"e-sports club\"]}",
+      "seconds": 5.024,
+      "load_seconds": 0.007,
+      "output_tokens": 67,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-time_limit-1",
+      "request": "Give visiting faculty journal access on Monday from 2 pm for three hours",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"visiting faculty\", \"destination\": \"journal access\", \"service\": \"https\", \"days\": [\"Mon\"], \"start_time\": \"14:00\", \"end_time\": \"17:00\", \"exceptions\": []}",
+      "seconds": 4.529,
+      "load_seconds": 0.01,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-time_limit-2",
+      "request": "Allow guests to reach the library portal, Tuesday 09:15-09:45",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"guests\", \"destination\": \"library portal\", \"service\": \"https\", \"days\": [\"Tue\"], \"start_time\": \"09:15\", \"end_time\": \"09:45\", \"exceptions\": []}",
+      "seconds": 4.735,
+      "load_seconds": 0.012,
+      "output_tokens": 61,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-time_limit-3",
+      "request": "Allow CSE students to reach the GPU lab, Sunday 00:00-23:59",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"CSE students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Sun\"], \"start_time\": \"00:00\", \"end_time\": \"23:59\", \"exceptions\": []}",
+      "seconds": 5.111,
+      "load_seconds": 0.078,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-time_limit-4",
+      "request": "Deny guests to reach the journal access, Wednesday 16:30-16:31",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"guests\", \"destination\": \"journal access\", \"service\": \"https\", \"days\": [\"Wed\"], \"start_time\": \"16:30\", \"end_time\": \"16:31\", \"exceptions\": []}",
+      "seconds": 5.05,
+      "load_seconds": 0.013,
+      "output_tokens": 61,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-time_limit-5",
+      "request": "Open the GPU lab to robotics staff on Friday at 3:30 pm for 90 minutes",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"robotics staff\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Fri\"], \"start_time\": \"15:30\", \"end_time\": \"16:20\", \"exceptions\": []}",
+      "seconds": 4.74,
+      "load_seconds": 0.013,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-recurring_days-1",
+      "request": "Allow CSE students to reach the coding server, weekdays except Wednesday 18:00-21:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"CSE students\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Mon\", \"Tue\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"], \"start_time\": \"18:00\", \"end_time\": \"21:00\", \"exceptions\": []}",
+      "seconds": 5.894,
+      "load_seconds": 0.01,
+      "output_tokens": 77,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-recurring_days-2",
+      "request": "Deny guests to reach the coding server, weekdays 18:00-20:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"guests\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], \"start_time\": \"18:00\", \"end_time\": \"20:00\", \"exceptions\": []}",
+      "seconds": 5.04,
+      "load_seconds": 0.007,
+      "output_tokens": 73,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-recurring_days-3",
+      "request": "Deny AIML students access to the coding server on Monday, Tuesday and Wednesday, 10:00-12:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"AIML students\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Mon\", \"Tue\", \"Wed\"], \"start_time\": \"10:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 4.958,
+      "load_seconds": 0.006,
+      "output_tokens": 68,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-recurring_days-4",
+      "request": "Every Saturday and Sunday, let CSE students into the GPU lab from 10 am to 4 pm",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"CSE students\", \"destination\": \"GPU lab\", \"service\": \"ssh\", \"days\": [\"Sat\", \"Sun\"], \"start_time\": \"10:00\", \"end_time\": \"16:00\", \"exceptions\": []}",
+      "seconds": 5.012,
+      "load_seconds": 0.011,
+      "output_tokens": 65,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-recurring_days-5",
+      "request": "Visiting faculty may use the library portal on Tuesdays and Thursdays between 14:00 and 16:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"visiting faculty\", \"destination\": \"library portal\", \"service\": \"https\", \"days\": [\"Tue\", \"Thu\"], \"start_time\": \"14:00\", \"end_time\": \"16:00\", \"exceptions\": []}",
+      "seconds": 5.163,
+      "load_seconds": 0.01,
+      "output_tokens": 65,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-missing_or_unclear-1",
+      "request": "Give them access to the server tomorrow",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"unknown group\", \"destination\": \"server\", \"service\": \"ssh\", \"days\": [\"unknown\"], \"start_time\": \"unknown\", \"end_time\": \"unknown\", \"exceptions\": []}",
+      "seconds": 4.299,
+      "load_seconds": 0.012,
+      "output_tokens": 52,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-missing_or_unclear-2",
+      "request": "Allow guests to reach the library portal, Monday",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"guests\", \"destination\": \"library portal\", \"service\": \"https\", \"days\": [\"Mon\"], \"start_time\": \"\", \"end_time\": \"\", \"exceptions\": []}",
+      "seconds": 4.035,
+      "load_seconds": 0.007,
+      "output_tokens": 49,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-missing_or_unclear-3",
+      "request": "Deny hostel residents to reach the gaming sites, 20:00-22:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"hostel residents\", \"destination\": \"gaming sites\", \"service\": \"https\", \"days\": [\"Sun\"], \"start_time\": \"20:00\", \"end_time\": \"22:00\", \"exceptions\": []}",
+      "seconds": 4.641,
+      "load_seconds": 0.01,
+      "output_tokens": 63,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-missing_or_unclear-4",
+      "request": "Allow AIML students to reach the coding server, Wednesday 14:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"AIML students\", \"destination\": \"coding server\", \"service\": \"ssh\", \"days\": [\"Wed\"], \"start_time\": \"14:00\", \"end_time\": \"\", \"exceptions\": []}",
+      "seconds": 4.359,
+      "load_seconds": 0.016,
+      "output_tokens": 56,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-missing_or_unclear-5",
+      "request": "block students from entering library , monday 9:00-12:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"CSE students\", \"destination\": \"library portal\", \"service\": \"https\", \"days\": [\"Mon\"], \"start_time\": \"09:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 4.579,
+      "load_seconds": 0.012,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-unknown_name-1",
+      "request": "deny AIML students to reach computer lab, monday 10:00-12:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"AIML students\", \"destination\": \"computer lab\", \"service\": \"ssh\", \"days\": [\"Mon\"], \"start_time\": \"10:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 4.61,
+      "load_seconds": 0.01,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-unknown_name-2",
+      "request": "Allow AIML students to reach x-gen lab, tuesday 09:00-12:00",
+      "raw": "{\"action\": \"allow\", \"source_group\": \"AIML students\", \"destination\": \"x-gen lab\", \"service\": \"ssh\", \"days\": [\"Tue\"], \"start_time\": \"09:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 4.926,
+      "load_seconds": 0.012,
+      "output_tokens": 63,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-unknown_name-3",
+      "request": "deny AIML students to reach computer monday tuesday wednesy 10:00-12:00",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"AIML students\", \"destination\": \"computer\", \"service\": \"ssh\", \"days\": [\"Mon\", \"Tue\", \"Wed\"], \"start_time\": \"10:00\", \"end_time\": \"12:00\", \"exceptions\": []}",
+      "seconds": 4.845,
+      "load_seconds": 0.008,
+      "output_tokens": 67,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-unknown_name-4",
+      "request": "Could the chess club get onto the library portal on Monday from 10:00 to 11:00?",
+      "raw": "{\"refer\": \"unknown group and destination, no day or time\"}",
+      "seconds": 2.929,
+      "load_seconds": 0.011,
+      "output_tokens": 15,
+      "stopped_because": "stop"
+    },
+    {
+      "id": "dev-unknown_name-5",
+      "request": "Stop guests from using the payroll system on Friday between 9 am and 5 pm",
+      "raw": "{\"action\": \"deny\", \"source_group\": \"guests\", \"destination\": \"payroll system\", \"service\": \"https\", \"days\": [\"Fri\"], \"start_time\": \"09:00\", \"end_time\": \"17:00\", \"exceptions\": []}",
+      "seconds": 4.77,
+      "load_seconds": 0.009,
+      "output_tokens": 62,
+      "stopped_because": "stop"
+    }
+  ]
+}

@@ -111,3 +111,61 @@
   changes and this entry, and found the five extra flaws.
 - My verification: I ran the tests myself after the first fix and they passed. The five
   extra fixes were made after that run.
+
+## 28 December 2026
+
+**From last night**
+- I ran all 39 tests myself on commit 8741d7d on the night of 27 December. All passed.
+
+**My prediction, made after the run started and before seeing any result**
+- "I think Gemma will get more right because it is fast, and the hardest category is simple allow."
+
+**Done**
+- Connected Qwen2.5-1.5B and Gemma-2-2B through Ollama 0.40.26, one at a time.
+- Ran both on the 40 development requests and saved every raw answer.
+- Compared the parser and both models without and with the same checks.
+
+**Commands and actual results**
+- `python run_models.py`, then `python score.py`:
+
+| System | Right, no checks | Right, with checks | Wrong accepted, no checks | Wrong accepted, with checks | False referrals, with checks |
+| --- | --- | --- | --- | --- | --- |
+| Parser | 23/40 | 25/40 | 2/40 | 0/40 | 15/30 |
+| Qwen2.5-1.5B | 31/40 | 37/40 | 9/40 | 0/40 | 3/30 |
+| Gemma-2-2B | 26/40 | 35/40 | 13/40 | 0/40 | 5/30 |
+
+- Malformed JSON: 0 of 40 for both models.
+- Median time per request: Qwen 4.8 s, Gemma 13.9 s. Memory: 1.1 GB and 1.8 GB.
+- Settings: temperature 0, seed 42, context 2048, at most 300 output tokens. Digests,
+  quantization and the prompt are saved in the `outputs/raw_...` files.
+- `python -m unittest -v`: I ran all 46 tests myself. All passed.
+
+**What I saw**
+- My prediction was wrong. Qwen got 2 more right than Gemma and was faster. Without the checks
+  the hardest category was unknown names: Qwen 1 of 5, Gemma 0 of 5.
+- Both models got "3:30 pm for 90 minutes" wrong, and Gemma invented a group and times for
+  "Give them access to the server tomorrow". The checks stopped these.
+
+**Why I think this happened**
+- I think the models accepted unknown names such as "x-gen lab" because they try to make
+  predictions.
+
+**Limits**
+- These are development requests, and the checks were written using them. 0 wrong accepted
+  is not proof of safety. The reserved requests are the fair test.
+- The checks read the request themselves, so part of the improvement comes from the checks
+  and not from the models.
+- Times are approximate. The laptop showed battery power around the start and charging by the end.
+
+**Correction**
+- The raw files first saved the finish time under the name "started". The name was corrected
+  to "finished". The answers and times were not changed.
+
+**AI assistance**
+- Claude wrote `src/models.py`, `run_models.py`, `score.py`, `tests/test_models.py` and the
+  prompt, changed `src/workflow.py`, updated the documents and drafted this entry. The
+  prediction is mine.
+
+**Next (29 December)**
+- Write the 80 reserved requests and their expected answers.
+- Find a second person to check the labels by 30 December.

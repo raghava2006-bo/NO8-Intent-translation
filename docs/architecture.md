@@ -5,7 +5,7 @@ request is referred to a person with a reason. Nothing is guessed.
 
 ```mermaid
 flowchart TD
-    A[English request] --> B[Translator: baseline parser]
+    A[English request] --> B[Translator: parser or local model]
     B -->|contract| C{Schema valid?}
     B -->|cannot translate| R[REFER with reason]
     C -->|yes| D{Names exist, service correct, start before end?}
@@ -29,9 +29,13 @@ reasons are reported together.
 | `src/when.py` | Reads the days and times in a request, or says they are unclear |
 | `src/workflow.py` | Runs the steps in order and returns ACCEPT or REFER |
 | `run.py` | Runs saved cases, compares them with expected answers, saves results |
+| `src/models.py` | Sends the request to a local model and reads its reply |
+| `run_models.py` | Runs both models and saves the raw answers |
+| `score.py` | Scores all three systems against the expected answers |
 
-Qwen2.5-1.5B and Gemma-2-2B are planned as two more translators. They will replace
-only the translator step, so all three systems go through the same checks.
+Qwen2.5-1.5B and Gemma-2-2B are two more translators. They replace only the translator
+step, so all three systems go through the same checks. A reply must be one JSON object; a
+code fence around it is removed and nothing else is repaired.
 
 ## Contract fields
 

@@ -12,14 +12,14 @@ How accurately do two local small language models convert university network
 requests into typed contracts, compared with a controlled-language parser?
 How many wrong contracts do hard semantic checks stop?
 
-## Status (27 December 2026)
+## Status (28 December 2026)
 
 | Part | Status |
 | --- | --- |
 | Contract schema, baseline parser and semantic checks | Done |
 | 3 first cases and 40 development requests | Done |
-| Automated tests | 39, all passing |
-| Qwen2.5-1.5B and Gemma-2-2B | Not connected yet (planned 28 December) |
+| Automated tests | 46, all passing |
+| Qwen2.5-1.5B and Gemma-2-2B | Connected and run on the development requests |
 | 80 reserved test requests | Not written yet (planned 29 December) |
 
 ## Setup
@@ -45,6 +45,11 @@ The last line should be `3/3 cases match the expected output`.
 | `python -m unittest -v` | Runs the automated tests |
 | `python check_data.py` | Checks the development requests for mistakes |
 | `python add_request.py` | Adds or replaces a development request |
+| `python run_models.py` | Asks both models all 40 requests and saves the raw answers |
+| `python score.py` | Compares the parser and both models, without and with the checks |
+
+The models need [Ollama](https://ollama.com) with `ollama pull qwen2.5:1.5b` and
+`ollama pull gemma2:2b`. `score.py` and the tests work without Ollama.
 
 The first two save expected and actual results in `outputs/`. The development run
 prints `FAIL` for requests the baseline cannot handle. These are results, not
@@ -66,6 +71,16 @@ These results are preliminary. The final evaluation uses separate requests.
 The controlled requests were written to fit the parser's grammar, so 20/20 is
 expected. No wrong acceptance was observed on these 40 development requests.
 The baseline refuses free wording that a person would understand.
+
+## First model comparison on the development requests
+
+| System | Right without checks | Right with checks | Wrong accepted without checks | Wrong accepted with checks |
+| --- | --- | --- | --- | --- |
+| Parser | 23/40 | 25/40 | 2/40 | 0/40 |
+| Qwen2.5-1.5B | 31/40 | 37/40 | 9/40 | 0/40 |
+| Gemma-2-2B | 26/40 | 35/40 | 13/40 | 0/40 |
+
+The checks were developed on these same requests, so this is not the final evaluation.
 
 ## Data
 
