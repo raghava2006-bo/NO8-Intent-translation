@@ -1,0 +1,304 @@
+{
+  "trial_version": "1.0",
+  "refused": 4,
+  "results": [
+    {
+      "id": "trial-1",
+      "request": "I want guests to have library portal access, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "allow",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "REFER",
+        "reasons": [
+          "unsupported_wording: have, i, want"
+        ]
+      },
+      "observed_now": {
+        "decision": "REFER",
+        "reasons": [
+          "unsupported_wording: have, i, want"
+        ]
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-2",
+      "request": "Guests are allowed on the library portal, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "allow",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "observed_now": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-3",
+      "request": "Make the library portal available to guests, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "allow",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "REFER",
+        "reasons": [
+          "action_unclear: request has no allow or denial word",
+          "unsupported_wording: available, make"
+        ]
+      },
+      "observed_now": {
+        "decision": "REFER",
+        "reasons": [
+          "action_unclear: request has no allow or denial word",
+          "unsupported_wording: available, make"
+        ]
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-4",
+      "request": "Open the library portal for guests, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "allow",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "observed_now": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-5",
+      "request": "Give guests library portal access, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "allow",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "observed_now": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-6",
+      "request": "Guests should not be able to use the library portal, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "deny",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "observed_now": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-7",
+      "request": "Guests are not permitted to access the library portal, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "deny",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "observed_now": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-8",
+      "request": "Stop guests from opening the library portal, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "deny",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "REFER",
+        "reasons": [
+          "unsupported_wording: opening"
+        ]
+      },
+      "observed_now": {
+        "decision": "REFER",
+        "reasons": [
+          "unsupported_wording: opening"
+        ]
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-9",
+      "request": "Make sure guests can't get to the library portal, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "deny",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "REFER",
+        "reasons": [
+          "unsupported_wording: make, sure"
+        ]
+      },
+      "observed_now": {
+        "decision": "REFER",
+        "reasons": [
+          "unsupported_wording: make, sure"
+        ]
+      },
+      "same_as_first_run": true
+    },
+    {
+      "id": "trial-10",
+      "request": "No library portal for guests, Monday 09:00-10:00",
+      "expected": {
+        "decision": "ACCEPT",
+        "contract": {
+          "action": "deny",
+          "source_group": "guests",
+          "destination": "library portal",
+          "service": "https",
+          "days": [
+            "Mon"
+          ],
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "exceptions": []
+        }
+      },
+      "observed_2026_12_27": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "observed_now": {
+        "decision": "ACCEPT",
+        "reasons": []
+      },
+      "same_as_first_run": true
+    }
+  ]
+}

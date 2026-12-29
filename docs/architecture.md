@@ -27,6 +27,7 @@ reasons are reported together.
 | `src/schema.py` | Checks that the contract has the right fields and formats |
 | `src/checks.py` | Checks that the contract makes sense and matches the request |
 | `src/when.py` | Reads the days and times in a request, or says they are unclear |
+| `src/machine.py` | Records the hardware, power source and peak memory of a model run |
 | `src/workflow.py` | Runs the steps in order and returns ACCEPT or REFER |
 | `run.py` | Runs saved cases, compares them with expected answers, saves results |
 | `src/models.py` | Sends the request to a local model and reads its reply |
@@ -95,7 +96,8 @@ Capital letters and extra spaces do not matter. Anything else is referred as
 | `unknown_group`, `unknown_destination`, `unknown_exception` | The name is not in the directory |
 | `start_not_before_end` | The start time is the same as or later than the end time |
 | `action_mismatch` | Denial words in the request do not match the action |
-| `action_unclear` | The action cannot be read safely, such as two denial words, "No, allow guests" or "must use" |
+| `action_unclear` | The action cannot be read safely, such as two denial words, "No, allow guests", "must use" or "do not need" |
+| `question_unclear` | The request asks about access instead of requesting it |
 | `unsupported_wording` | The request has a word outside the allowed list in `src/checks.py` |
 | `wrong_service` | The service is not the one the directory gives for the destination |
 | `service_mismatch` | The request names a different service |
@@ -117,11 +119,41 @@ Capital letters and extra spaces do not matter. Anything else is referred as
 - **No randomness in the baseline.** The same input always gives the same output.
 - **Standard library only.** The project can be run without installing packages.
 
+## Permission or question
+
+A question is accepted only when it asks for permission:
+
+| Wording | Result |
+| --- | --- |
+| "Can / Could / May GUESTS use ..." | Treated as a request to allow |
+| "Can / Could we ...", "Can / Could / Will / Would you ..." | Treated as a request |
+| "Do / Does / Is / Are / Should / Must / Will / Would GUESTS ..." | Referred |
+| "Should / Do we ...", "Do / Are / Should you ..." | Referred |
+| "Can't GUESTS ...", "Don't GUESTS ...", "Can GUESTS not ..." | Referred |
+| "Who can ..." | Referred |
+| "Could GUESTS need ...", "GUESTS may need ..." | Referred |
+| Any other sentence with a question mark | Referred |
+
+GUESTS stands for any group or destination in the directory. "Can guests use ..." could
+also be a question for information. It is treated as a request because the expected answer
+of `dev-simple_allow-5` was written that way before any system was run.
+
 ## What the checks read for themselves
 
 The checks read the action, groups, place, days and times from the request again, using
 fixed rules. So a better score after the checks comes partly from this second reading,
 not only from the translator. Results must report both parts separately.
+
+| Part | What the checks read again |
+| --- | --- |
+| Action | Denial words, allowing words and questions |
+| Groups and place | Directory names, and which groups are exceptions |
+| Days and times | Everything, using `src/when.py` |
+| Other words | Any word outside the fixed list |
+
+This makes the checks a second, strict reader, and not only a validator. All three systems
+get the same request, directory and checks. The models also see three examples in their
+prompt, and the parser has its fixed grammar instead.
 
 ## Limits of the checks
 

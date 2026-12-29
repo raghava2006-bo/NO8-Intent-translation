@@ -3,6 +3,7 @@
   python run_models.py                 both models, dev_v1.json
   python run_models.py qwen2.5:1.5b    one model
 Then run: python score.py
+Saved answers are evidence, so an existing raw file is never overwritten.
 """
 import json
 import sys
@@ -10,6 +11,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from src.machine import hardware, peak_memory, power
 from src.models import MODELS, OPTIONS, PROMPT, call, generate, unload
 
 ROOT = Path(__file__).parent
@@ -35,11 +37,15 @@ def details(model):
 
 
 def run(model, cases, directory):
+    path = raw_path(model)
+    if path.exists():
+        sys.exit(f"{path.relative_to(ROOT)} already exists and is kept as evidence. Nothing was run.")
     info = details(model)
     for name in MODELS:
         unload(name)          # one model in memory at a time, and a true cold start
     time.sleep(3)
     now = lambda: datetime.now().astimezone().isoformat(timespec="seconds")
+    machine, power_start = hardware(), power()
     started = now()
     results, memory = [], None
     for number, case in enumerate(cases["cases"], 1):
@@ -54,13 +60,15 @@ def run(model, cases, directory):
         if memory is None:
             memory = next((m["size"] for m in call("ps")["models"] if m["name"] == model), None)
         print(f"{number:>2}/{len(cases['cases'])}  {case['id']:<24} {seconds:6.1f} s")
+    finished, power_end, peak = now(), power(), peak_memory()
     unload(model)
     output = {"model": info, "ollama_version": call("version")["version"],
-              "started": started, "finished": now(),
+              "started": started, "finished": finished,
+              "hardware": machine, "power_start": power_start, "power_end": power_end,
+              "peak_memory": peak,
               "options": OPTIONS, "prompt_template": PROMPT, "cases_version": cases["version"],
               "directory_version": directory["version"], "loaded_memory_bytes": memory,
               "results": results}
-    path = raw_path(model)
     path.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Saved {path.relative_to(ROOT)}\n")
 

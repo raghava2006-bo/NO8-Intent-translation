@@ -118,7 +118,7 @@
 - I ran all 39 tests myself on commit 8741d7d on the night of 27 December. All passed.
 
 **My prediction, made after the run started and before seeing any result**
-- "I think Gemma will get more right because it is fast and correct , and the hardest category is simple allow."
+- "I think Gemma will get more right because it is fast, and the hardest category is simple allow."
 
 **Done**
 - Connected Qwen2.5-1.5B and Gemma-2-2B through Ollama 0.40.26, one at a time.
@@ -161,11 +161,48 @@
 - The raw files first saved the finish time under the name "started". The name was corrected
   to "finished". The answers and times were not changed.
 
-**work**
-- wrote `src/models.py`, `run_models.py`, `score.py`, `tests/test_models.py` and the
+**AI assistance**
+- Claude wrote `src/models.py`, `run_models.py`, `score.py`, `tests/test_models.py` and the
   prompt, changed `src/workflow.py`, updated the documents and drafted this entry. The
   prediction is mine.
 
 **Next (29 December)**
 - Write the 80 reserved requests and their expected answers.
 - Find a second person to check the labels by 30 December.
+
+## 29 December 2026
+
+**Mentor's result (review of commit c916364)**
+- The mentor reran the 46 tests and the scoring of the saved answers. Both matched.
+- One meaning error remained: "Do guests need the library portal" passed as an allow rule.
+- The mentor also asked for clearer metric names, the saved trial, better run records and the
+  original AI assistance wording.
+
+**Done**
+- Questions are now accepted only when they ask for permission. The rule is in
+  `docs/architecture.md`. The new tests failed on the old checks and pass now.
+- Tried other questions before uploading. "Could guests need ..." and "Do please guests need
+  ..." still passed, so both were fixed and have tests.
+- "Guests do not need ..." was also passing as a deny rule. It is now referred.
+- `score.py` now says "schema only" and "schema plus semantic checks", and counts replies
+  that are not JSON, translator referrals, schema failures and semantic referrals separately.
+- Saved the ten trial requests with their expected contracts, decisions and reasons.
+- Later model runs will save the start, finish, hardware, power source and peak memory, and
+  cannot overwrite saved answers. The two raw files from 28 December are unchanged.
+
+**Commands and actual results**
+- `python -m unittest`: 57 tests ran, all passed (46 before).
+- `python score.py`: the same results as on 28 December. Schema failures: Qwen 3 of 40,
+  Gemma 2 of 40.
+- `python run_trial.py`: 4 of 10 clear requests refused, the same as on 27 December.
+
+**Correction**
+- Commit d53694c changed two parts of the 28 December entry: the AI assistance heading and
+  wording, and my prediction. Both are back to the original text.
+
+**AI assistance**
+- Claude wrote the question rule (`src/checks.py`), `src/machine.py`, `run_trial.py`,
+  `tests/test_questions.py`, the changes to `score.py`, `run_models.py` and
+  `tests/test_models.py`, the document changes and this entry. Claude also wrote the ten
+  trial requests on 27 December.
+- My verification: I ran `python -m unittest` myself on 29 December. All 57 tests passed.

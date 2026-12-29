@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from score import score
+from score import STAGES, score
 from src.models import build_prompt, read_reply
 
 DATA = Path(__file__).parent.parent / "data"
@@ -60,6 +60,22 @@ class ScoreTest(unittest.TestCase):
             self.assertEqual(self.outcome(kind, None, True), "false_referral")
             self.assertEqual(self.outcome(kind, None, True, unclear), "correct_referral")
         self.assertEqual(self.outcome("contract", GOOD, False, unclear), "wrong_accept")
+
+
+class StageTest(unittest.TestCase):
+    def test_each_way_to_stop_is_counted_separately(self):
+        wrong = {**GOOD, "end_time": "11:00"}
+        for kind, contract, use_checks, expected in (
+                ("malformed", None, True, "unparseable"),
+                ("refer", None, True, "translator_referral"),
+                ("contract", {**GOOD, "days": []}, False, "schema_referral"),
+                ("contract", {**GOOD, "days": []}, True, "schema_referral"),
+                ("contract", wrong, False, "accepted"),
+                ("contract", wrong, True, "semantic_referral"),
+                ("contract", GOOD, True, "accepted")):
+            count, _, rows = score({"x": (kind, contract)}, [CASE], DIRECTORY, use_checks)
+            self.assertEqual(rows[0]["stage"], expected)
+            self.assertEqual(sum(count[name] for name in STAGES), 1)
 
 
 if __name__ == "__main__":

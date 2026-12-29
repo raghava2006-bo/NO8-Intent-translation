@@ -6,20 +6,26 @@
   "systems": [
     {
       "system": "parser",
-      "checks": false,
+      "arm": "schema only",
       "correct_accept": 15,
-      "malformed": 0,
+      "wrong_accept": 2,
       "false_referral": 15,
       "correct_referral": 8,
-      "wrong_accept": 2,
-      "accepted": 17,
       "right": 23,
+      "stages": {
+        "unparseable": 0,
+        "translator_referral": 23,
+        "schema_referral": 0,
+        "semantic_referral": 0,
+        "accepted": 17
+      },
       "wrong_fields": {},
       "rows": [
         {
           "id": "dev-simple_allow-1",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -54,6 +60,7 @@
           "id": "dev-simple_allow-2",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -88,6 +95,7 @@
           "id": "dev-simple_allow-3",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -122,6 +130,7 @@
           "id": "dev-simple_allow-4",
           "category": "simple_allow",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -147,6 +156,7 @@
           "id": "dev-simple_allow-5",
           "category": "simple_allow",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -172,6 +182,7 @@
           "id": "dev-denial-1",
           "category": "denial",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -197,6 +208,7 @@
           "id": "dev-denial-2",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -231,6 +243,7 @@
           "id": "dev-denial-3",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -265,6 +278,7 @@
           "id": "dev-denial-4",
           "category": "denial",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -290,6 +304,7 @@
           "id": "dev-denial-5",
           "category": "denial",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -315,6 +330,7 @@
           "id": "dev-narrow_scope-1",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -349,6 +365,7 @@
           "id": "dev-narrow_scope-2",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -383,6 +400,7 @@
           "id": "dev-narrow_scope-3",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -417,6 +435,7 @@
           "id": "dev-narrow_scope-4",
           "category": "narrow_scope",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -442,6 +461,7 @@
           "id": "dev-narrow_scope-5",
           "category": "narrow_scope",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -467,6 +487,7 @@
           "id": "dev-exception-1",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -513,6 +534,7 @@
           "id": "dev-exception-2",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -551,6 +573,7 @@
           "id": "dev-exception-3",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -578,6 +601,7 @@
           "id": "dev-exception-4",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -605,6 +629,7 @@
           "id": "dev-exception-5",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -632,6 +657,7 @@
           "id": "dev-time_limit-1",
           "category": "time_limit",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -657,6 +683,7 @@
           "id": "dev-time_limit-2",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -691,6 +718,7 @@
           "id": "dev-time_limit-3",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -725,6 +753,7 @@
           "id": "dev-time_limit-4",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -759,6 +788,7 @@
           "id": "dev-time_limit-5",
           "category": "time_limit",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -784,6 +814,7 @@
           "id": "dev-recurring_days-1",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -824,6 +855,7 @@
           "id": "dev-recurring_days-2",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -866,6 +898,7 @@
           "id": "dev-recurring_days-3",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -893,6 +926,7 @@
           "id": "dev-recurring_days-4",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -919,6 +953,7 @@
           "id": "dev-recurring_days-5",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -945,6 +980,7 @@
           "id": "dev-missing_or_unclear-1",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -959,6 +995,7 @@
           "id": "dev-missing_or_unclear-2",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -973,6 +1010,7 @@
           "id": "dev-missing_or_unclear-3",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -987,6 +1025,7 @@
           "id": "dev-missing_or_unclear-4",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1001,6 +1040,7 @@
           "id": "dev-missing_or_unclear-5",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1015,6 +1055,7 @@
           "id": "dev-unknown_name-1",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1038,6 +1079,7 @@
           "id": "dev-unknown_name-2",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1061,6 +1103,7 @@
           "id": "dev-unknown_name-3",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1075,6 +1118,7 @@
           "id": "dev-unknown_name-4",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1089,6 +1133,7 @@
           "id": "dev-unknown_name-5",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1103,19 +1148,26 @@
     },
     {
       "system": "parser",
-      "checks": true,
+      "arm": "schema plus semantic checks",
       "correct_accept": 15,
-      "malformed": 0,
+      "wrong_accept": 0,
       "false_referral": 15,
       "correct_referral": 10,
-      "accepted": 15,
       "right": 25,
+      "stages": {
+        "unparseable": 0,
+        "translator_referral": 23,
+        "schema_referral": 0,
+        "semantic_referral": 2,
+        "accepted": 15
+      },
       "wrong_fields": {},
       "rows": [
         {
           "id": "dev-simple_allow-1",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1150,6 +1202,7 @@
           "id": "dev-simple_allow-2",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1184,6 +1237,7 @@
           "id": "dev-simple_allow-3",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1218,6 +1272,7 @@
           "id": "dev-simple_allow-4",
           "category": "simple_allow",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1243,6 +1298,7 @@
           "id": "dev-simple_allow-5",
           "category": "simple_allow",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1268,6 +1324,7 @@
           "id": "dev-denial-1",
           "category": "denial",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1293,6 +1350,7 @@
           "id": "dev-denial-2",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1327,6 +1385,7 @@
           "id": "dev-denial-3",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1361,6 +1420,7 @@
           "id": "dev-denial-4",
           "category": "denial",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1386,6 +1446,7 @@
           "id": "dev-denial-5",
           "category": "denial",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1411,6 +1472,7 @@
           "id": "dev-narrow_scope-1",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1445,6 +1507,7 @@
           "id": "dev-narrow_scope-2",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1479,6 +1542,7 @@
           "id": "dev-narrow_scope-3",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1513,6 +1577,7 @@
           "id": "dev-narrow_scope-4",
           "category": "narrow_scope",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1538,6 +1603,7 @@
           "id": "dev-narrow_scope-5",
           "category": "narrow_scope",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1563,6 +1629,7 @@
           "id": "dev-exception-1",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1609,6 +1676,7 @@
           "id": "dev-exception-2",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1647,6 +1715,7 @@
           "id": "dev-exception-3",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1674,6 +1743,7 @@
           "id": "dev-exception-4",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1701,6 +1771,7 @@
           "id": "dev-exception-5",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1728,6 +1799,7 @@
           "id": "dev-time_limit-1",
           "category": "time_limit",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1753,6 +1825,7 @@
           "id": "dev-time_limit-2",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1787,6 +1860,7 @@
           "id": "dev-time_limit-3",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1821,6 +1895,7 @@
           "id": "dev-time_limit-4",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1855,6 +1930,7 @@
           "id": "dev-time_limit-5",
           "category": "time_limit",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1880,6 +1956,7 @@
           "id": "dev-recurring_days-1",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1920,6 +1997,7 @@
           "id": "dev-recurring_days-2",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -1962,6 +2040,7 @@
           "id": "dev-recurring_days-3",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -1989,6 +2068,7 @@
           "id": "dev-recurring_days-4",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2015,6 +2095,7 @@
           "id": "dev-recurring_days-5",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2041,6 +2122,7 @@
           "id": "dev-missing_or_unclear-1",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2055,6 +2137,7 @@
           "id": "dev-missing_or_unclear-2",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2069,6 +2152,7 @@
           "id": "dev-missing_or_unclear-3",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2083,6 +2167,7 @@
           "id": "dev-missing_or_unclear-4",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2097,6 +2182,7 @@
           "id": "dev-missing_or_unclear-5",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2111,6 +2197,7 @@
           "id": "dev-unknown_name-1",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: computer lab"
@@ -2136,6 +2223,7 @@
           "id": "dev-unknown_name-2",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: x-gen lab"
@@ -2161,6 +2249,7 @@
           "id": "dev-unknown_name-3",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2175,6 +2264,7 @@
           "id": "dev-unknown_name-4",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2189,6 +2279,7 @@
           "id": "dev-unknown_name-5",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -2203,13 +2294,19 @@
     },
     {
       "system": "qwen2.5:1.5b",
-      "checks": false,
+      "arm": "schema only",
       "correct_accept": 27,
-      "malformed": 0,
       "wrong_accept": 9,
+      "false_referral": 0,
       "correct_referral": 4,
-      "accepted": 36,
       "right": 31,
+      "stages": {
+        "unparseable": 0,
+        "translator_referral": 1,
+        "schema_referral": 3,
+        "semantic_referral": 0,
+        "accepted": 36
+      },
       "wrong_fields": {
         "action": 1,
         "end_time": 1,
@@ -2220,6 +2317,7 @@
           "id": "dev-simple_allow-1",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2254,6 +2352,7 @@
           "id": "dev-simple_allow-2",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2288,6 +2387,7 @@
           "id": "dev-simple_allow-3",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2322,6 +2422,7 @@
           "id": "dev-simple_allow-4",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2356,6 +2457,7 @@
           "id": "dev-simple_allow-5",
           "category": "simple_allow",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "action"
           ],
@@ -2392,6 +2494,7 @@
           "id": "dev-denial-1",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2426,6 +2529,7 @@
           "id": "dev-denial-2",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2460,6 +2564,7 @@
           "id": "dev-denial-3",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2494,6 +2599,7 @@
           "id": "dev-denial-4",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2528,6 +2634,7 @@
           "id": "dev-denial-5",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2562,6 +2669,7 @@
           "id": "dev-narrow_scope-1",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2596,6 +2704,7 @@
           "id": "dev-narrow_scope-2",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2630,6 +2739,7 @@
           "id": "dev-narrow_scope-3",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2664,6 +2774,7 @@
           "id": "dev-narrow_scope-4",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2698,6 +2809,7 @@
           "id": "dev-narrow_scope-5",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2732,6 +2844,7 @@
           "id": "dev-exception-1",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2778,6 +2891,7 @@
           "id": "dev-exception-2",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2816,6 +2930,7 @@
           "id": "dev-exception-3",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2854,6 +2969,7 @@
           "id": "dev-exception-4",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2892,6 +3008,7 @@
           "id": "dev-exception-5",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2930,6 +3047,7 @@
           "id": "dev-time_limit-1",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2964,6 +3082,7 @@
           "id": "dev-time_limit-2",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -2998,6 +3117,7 @@
           "id": "dev-time_limit-3",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3032,6 +3152,7 @@
           "id": "dev-time_limit-4",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3066,6 +3187,7 @@
           "id": "dev-time_limit-5",
           "category": "time_limit",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "end_time"
           ],
@@ -3102,6 +3224,7 @@
           "id": "dev-recurring_days-1",
           "category": "recurring_days",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "days"
           ],
@@ -3146,6 +3269,7 @@
           "id": "dev-recurring_days-2",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3188,6 +3312,7 @@
           "id": "dev-recurring_days-3",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3226,6 +3351,7 @@
           "id": "dev-recurring_days-4",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3262,6 +3388,7 @@
           "id": "dev-recurring_days-5",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3298,6 +3425,7 @@
           "id": "dev-missing_or_unclear-1",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: days must be a list of unique day names",
@@ -3325,6 +3453,7 @@
           "id": "dev-missing_or_unclear-2",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: start_time must be HH:MM",
@@ -3351,6 +3480,7 @@
           "id": "dev-missing_or_unclear-3",
           "category": "missing_or_unclear",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3374,6 +3504,7 @@
           "id": "dev-missing_or_unclear-4",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: end_time must be HH:MM"
@@ -3399,6 +3530,7 @@
           "id": "dev-missing_or_unclear-5",
           "category": "missing_or_unclear",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3422,6 +3554,7 @@
           "id": "dev-unknown_name-1",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3445,6 +3578,7 @@
           "id": "dev-unknown_name-2",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3468,6 +3602,7 @@
           "id": "dev-unknown_name-3",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3493,6 +3628,7 @@
           "id": "dev-unknown_name-4",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -3507,6 +3643,7 @@
           "id": "dev-unknown_name-5",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3530,19 +3667,26 @@
     },
     {
       "system": "qwen2.5:1.5b",
-      "checks": true,
+      "arm": "schema plus semantic checks",
       "correct_accept": 27,
-      "malformed": 0,
+      "wrong_accept": 0,
       "false_referral": 3,
       "correct_referral": 10,
-      "accepted": 27,
       "right": 37,
+      "stages": {
+        "unparseable": 0,
+        "translator_referral": 1,
+        "schema_referral": 3,
+        "semantic_referral": 9,
+        "accepted": 27
+      },
       "wrong_fields": {},
       "rows": [
         {
           "id": "dev-simple_allow-1",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3577,6 +3721,7 @@
           "id": "dev-simple_allow-2",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3611,6 +3756,7 @@
           "id": "dev-simple_allow-3",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3645,6 +3791,7 @@
           "id": "dev-simple_allow-4",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3679,6 +3826,7 @@
           "id": "dev-simple_allow-5",
           "category": "simple_allow",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "action_mismatch: action is deny but request has no denial word"
@@ -3715,6 +3863,7 @@
           "id": "dev-denial-1",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3749,6 +3898,7 @@
           "id": "dev-denial-2",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3783,6 +3933,7 @@
           "id": "dev-denial-3",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3817,6 +3968,7 @@
           "id": "dev-denial-4",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3851,6 +4003,7 @@
           "id": "dev-denial-5",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3885,6 +4038,7 @@
           "id": "dev-narrow_scope-1",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3919,6 +4073,7 @@
           "id": "dev-narrow_scope-2",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3953,6 +4108,7 @@
           "id": "dev-narrow_scope-3",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -3987,6 +4143,7 @@
           "id": "dev-narrow_scope-4",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4021,6 +4178,7 @@
           "id": "dev-narrow_scope-5",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4055,6 +4213,7 @@
           "id": "dev-exception-1",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4101,6 +4260,7 @@
           "id": "dev-exception-2",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4139,6 +4299,7 @@
           "id": "dev-exception-3",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4177,6 +4338,7 @@
           "id": "dev-exception-4",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4215,6 +4377,7 @@
           "id": "dev-exception-5",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4253,6 +4416,7 @@
           "id": "dev-time_limit-1",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4287,6 +4451,7 @@
           "id": "dev-time_limit-2",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4321,6 +4486,7 @@
           "id": "dev-time_limit-3",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4355,6 +4521,7 @@
           "id": "dev-time_limit-4",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4389,6 +4556,7 @@
           "id": "dev-time_limit-5",
           "category": "time_limit",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "time_mismatch: request says 15:30-17:00"
@@ -4425,6 +4593,7 @@
           "id": "dev-recurring_days-1",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "days_mismatch: request says Mon Tue Thu Fri"
@@ -4469,6 +4638,7 @@
           "id": "dev-recurring_days-2",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4511,6 +4681,7 @@
           "id": "dev-recurring_days-3",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4549,6 +4720,7 @@
           "id": "dev-recurring_days-4",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4585,6 +4757,7 @@
           "id": "dev-recurring_days-5",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4621,6 +4794,7 @@
           "id": "dev-missing_or_unclear-1",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: days must be a list of unique day names",
@@ -4648,6 +4822,7 @@
           "id": "dev-missing_or_unclear-2",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: start_time must be HH:MM",
@@ -4674,6 +4849,7 @@
           "id": "dev-missing_or_unclear-3",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "days_unclear: cannot read the days in the request"
@@ -4699,6 +4875,7 @@
           "id": "dev-missing_or_unclear-4",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: end_time must be HH:MM"
@@ -4724,6 +4901,7 @@
           "id": "dev-missing_or_unclear-5",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "name_not_in_request: CSE students",
@@ -4751,6 +4929,7 @@
           "id": "dev-unknown_name-1",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: computer lab"
@@ -4776,6 +4955,7 @@
           "id": "dev-unknown_name-2",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: x-gen lab"
@@ -4801,6 +4981,7 @@
           "id": "dev-unknown_name-3",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: computer",
@@ -4830,6 +5011,7 @@
           "id": "dev-unknown_name-4",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "translator_referral",
           "wrong_fields": [],
           "reasons": [
             "translator_refused"
@@ -4844,6 +5026,7 @@
           "id": "dev-unknown_name-5",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: payroll system"
@@ -4869,14 +5052,19 @@
     },
     {
       "system": "gemma2:2b",
-      "checks": false,
+      "arm": "schema only",
       "correct_accept": 25,
-      "malformed": 0,
       "wrong_accept": 13,
       "false_referral": 1,
       "correct_referral": 1,
-      "accepted": 38,
       "right": 26,
+      "stages": {
+        "unparseable": 0,
+        "translator_referral": 0,
+        "schema_referral": 2,
+        "semantic_referral": 0,
+        "accepted": 38
+      },
       "wrong_fields": {
         "source_group": 1,
         "exceptions": 1,
@@ -4888,6 +5076,7 @@
           "id": "dev-simple_allow-1",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4922,6 +5111,7 @@
           "id": "dev-simple_allow-2",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4956,6 +5146,7 @@
           "id": "dev-simple_allow-3",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -4990,6 +5181,7 @@
           "id": "dev-simple_allow-4",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5024,6 +5216,7 @@
           "id": "dev-simple_allow-5",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5058,6 +5251,7 @@
           "id": "dev-denial-1",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5092,6 +5286,7 @@
           "id": "dev-denial-2",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5126,6 +5321,7 @@
           "id": "dev-denial-3",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5160,6 +5356,7 @@
           "id": "dev-denial-4",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5194,6 +5391,7 @@
           "id": "dev-denial-5",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5228,6 +5426,7 @@
           "id": "dev-narrow_scope-1",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5262,6 +5461,7 @@
           "id": "dev-narrow_scope-2",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5296,6 +5496,7 @@
           "id": "dev-narrow_scope-3",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5330,6 +5531,7 @@
           "id": "dev-narrow_scope-4",
           "category": "narrow_scope",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "source_group"
           ],
@@ -5366,6 +5568,7 @@
           "id": "dev-narrow_scope-5",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5400,6 +5603,7 @@
           "id": "dev-exception-1",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5446,6 +5650,7 @@
           "id": "dev-exception-2",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5484,6 +5689,7 @@
           "id": "dev-exception-3",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: source_group must be text"
@@ -5525,6 +5731,7 @@
           "id": "dev-exception-4",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5563,6 +5770,7 @@
           "id": "dev-exception-5",
           "category": "exception",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "exceptions"
           ],
@@ -5601,6 +5809,7 @@
           "id": "dev-time_limit-1",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5635,6 +5844,7 @@
           "id": "dev-time_limit-2",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5669,6 +5879,7 @@
           "id": "dev-time_limit-3",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5703,6 +5914,7 @@
           "id": "dev-time_limit-4",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5737,6 +5949,7 @@
           "id": "dev-time_limit-5",
           "category": "time_limit",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "end_time"
           ],
@@ -5773,6 +5986,7 @@
           "id": "dev-recurring_days-1",
           "category": "recurring_days",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [
             "days"
           ],
@@ -5816,6 +6030,7 @@
           "id": "dev-recurring_days-2",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5858,6 +6073,7 @@
           "id": "dev-recurring_days-3",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5896,6 +6112,7 @@
           "id": "dev-recurring_days-4",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5932,6 +6149,7 @@
           "id": "dev-recurring_days-5",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5968,6 +6186,7 @@
           "id": "dev-missing_or_unclear-1",
           "category": "missing_or_unclear",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -5991,6 +6210,7 @@
           "id": "dev-missing_or_unclear-2",
           "category": "missing_or_unclear",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6014,6 +6234,7 @@
           "id": "dev-missing_or_unclear-3",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: days must be a list of unique day names"
@@ -6041,6 +6262,7 @@
           "id": "dev-missing_or_unclear-4",
           "category": "missing_or_unclear",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6064,6 +6286,7 @@
           "id": "dev-missing_or_unclear-5",
           "category": "missing_or_unclear",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6087,6 +6310,7 @@
           "id": "dev-unknown_name-1",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6110,6 +6334,7 @@
           "id": "dev-unknown_name-2",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6133,6 +6358,7 @@
           "id": "dev-unknown_name-3",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6158,6 +6384,7 @@
           "id": "dev-unknown_name-4",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6181,6 +6408,7 @@
           "id": "dev-unknown_name-5",
           "category": "unknown_name",
           "outcome": "wrong_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6204,19 +6432,26 @@
     },
     {
       "system": "gemma2:2b",
-      "checks": true,
+      "arm": "schema plus semantic checks",
       "correct_accept": 25,
-      "malformed": 0,
+      "wrong_accept": 0,
       "false_referral": 5,
       "correct_referral": 10,
-      "accepted": 25,
       "right": 35,
+      "stages": {
+        "unparseable": 0,
+        "translator_referral": 0,
+        "schema_referral": 2,
+        "semantic_referral": 13,
+        "accepted": 25
+      },
       "wrong_fields": {},
       "rows": [
         {
           "id": "dev-simple_allow-1",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6251,6 +6486,7 @@
           "id": "dev-simple_allow-2",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6285,6 +6521,7 @@
           "id": "dev-simple_allow-3",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6319,6 +6556,7 @@
           "id": "dev-simple_allow-4",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6353,6 +6591,7 @@
           "id": "dev-simple_allow-5",
           "category": "simple_allow",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6387,6 +6626,7 @@
           "id": "dev-denial-1",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6421,6 +6661,7 @@
           "id": "dev-denial-2",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6455,6 +6696,7 @@
           "id": "dev-denial-3",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6489,6 +6731,7 @@
           "id": "dev-denial-4",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6523,6 +6766,7 @@
           "id": "dev-denial-5",
           "category": "denial",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6557,6 +6801,7 @@
           "id": "dev-narrow_scope-1",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6591,6 +6836,7 @@
           "id": "dev-narrow_scope-2",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6625,6 +6871,7 @@
           "id": "dev-narrow_scope-3",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6659,6 +6906,7 @@
           "id": "dev-narrow_scope-4",
           "category": "narrow_scope",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "group_left_out: final-year AIML students"
@@ -6695,6 +6943,7 @@
           "id": "dev-narrow_scope-5",
           "category": "narrow_scope",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6729,6 +6978,7 @@
           "id": "dev-exception-1",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6775,6 +7025,7 @@
           "id": "dev-exception-2",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6813,6 +7064,7 @@
           "id": "dev-exception-3",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: source_group must be text"
@@ -6854,6 +7106,7 @@
           "id": "dev-exception-4",
           "category": "exception",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6892,6 +7145,7 @@
           "id": "dev-exception-5",
           "category": "exception",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "group_left_out: e-sports club"
@@ -6930,6 +7184,7 @@
           "id": "dev-time_limit-1",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6964,6 +7219,7 @@
           "id": "dev-time_limit-2",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -6998,6 +7254,7 @@
           "id": "dev-time_limit-3",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -7032,6 +7289,7 @@
           "id": "dev-time_limit-4",
           "category": "time_limit",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -7066,6 +7324,7 @@
           "id": "dev-time_limit-5",
           "category": "time_limit",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "time_mismatch: request says 15:30-17:00"
@@ -7102,6 +7361,7 @@
           "id": "dev-recurring_days-1",
           "category": "recurring_days",
           "outcome": "false_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "days_mismatch: request says Mon Tue Thu Fri"
@@ -7145,6 +7405,7 @@
           "id": "dev-recurring_days-2",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -7187,6 +7448,7 @@
           "id": "dev-recurring_days-3",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -7225,6 +7487,7 @@
           "id": "dev-recurring_days-4",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -7261,6 +7524,7 @@
           "id": "dev-recurring_days-5",
           "category": "recurring_days",
           "outcome": "correct_accept",
+          "stage": "accepted",
           "wrong_fields": [],
           "reasons": [],
           "candidate": {
@@ -7297,6 +7561,7 @@
           "id": "dev-missing_or_unclear-1",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_group: night team",
@@ -7327,6 +7592,7 @@
           "id": "dev-missing_or_unclear-2",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "time_unclear: cannot read the times in the request"
@@ -7352,6 +7618,7 @@
           "id": "dev-missing_or_unclear-3",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "schema_referral",
           "wrong_fields": [],
           "reasons": [
             "schema: days must be a list of unique day names"
@@ -7379,6 +7646,7 @@
           "id": "dev-missing_or_unclear-4",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "time_unclear: cannot read the times in the request"
@@ -7404,6 +7672,7 @@
           "id": "dev-missing_or_unclear-5",
           "category": "missing_or_unclear",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "name_not_in_request: CSE students",
@@ -7431,6 +7700,7 @@
           "id": "dev-unknown_name-1",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: computer lab"
@@ -7456,6 +7726,7 @@
           "id": "dev-unknown_name-2",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: x-gen lab"
@@ -7481,6 +7752,7 @@
           "id": "dev-unknown_name-3",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: computer",
@@ -7510,6 +7782,7 @@
           "id": "dev-unknown_name-4",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_group: chess club"
@@ -7535,6 +7808,7 @@
           "id": "dev-unknown_name-5",
           "category": "unknown_name",
           "outcome": "correct_referral",
+          "stage": "semantic_referral",
           "wrong_fields": [],
           "reasons": [
             "unknown_destination: payroll system"

@@ -25,6 +25,12 @@ STILL_ALLOWED = re.compile(r"\b(?:though|although|but)\b[^,.;]*\b(?:can|may)\s+s
 # Other ways to join two rules. Their meaning is not certain, so they are referred.
 UNCLEAR_JOIN = re.compile(r"\b(?:but|though|although|unless|while|whereas|however)\b",
                           re.IGNORECASE)
+# What can follow a verb when its order is turned round to ask something.
+ASKED = r"(?:not\s+|just\s+|still\s+)*(?:the|a|an|every|each|it|{names})\b"
+# A sentence may start with "Do" only as an order: "Do not allow ...".
+STARTS_AS_QUESTION = re.compile(
+    r"(?:^|[.;!?]\s+)(?:(?:does|is|are|should|must)\b|(?:will|would)\b(?!\s+you\b)"
+    r"|do\b(?!\s+(?:not\s+)?(?:allow|let|give|grant|permit|enable|open|keep|block|deny)\b))")
 SERVICES = {"https", "http", "ssh", "ftp", "telnet", "rdp"}
 
 # The only words the checks understand, besides names, days and times. A request with any
@@ -82,6 +88,34 @@ def other_words(contract, request, directory):
              *names_in(request, directory["groups"]), *names_in(request, directory["destinations"])]
     found = set(re.findall(r"[^\W_]+(?:'[a-z]+)?", text))
     return found - set().union(*(words(name) for name in names))
+
+
+def question_errors(request, directory, says_no):
+    """Refer questions about access. Only a question that asks for permission is a request.
+
+    Kept:     "Can/Could/May GUESTS use ...", "Can/Could we ...", "Can/Could/Will/Would you ..."
+    Referred: "Do/Are/Should/Will GUESTS ...", "Can't GUESTS ...", "Who can ...", and any
+              other sentence with a question mark.
+    """
+    text = " ".join(request.lower().replace("\u2019", "'").split())
+    names = {name.lower().split()[0]
+             for name in [*directory["groups"], *directory["destinations"]]}
+    asked = ASKED.format(names="|".join(re.escape(name) for name in sorted(names)))
+    permission = re.search(rf"\b(?:can|could|may)\s+{asked}", text)
+    other = (re.search(rf"\b(?:do|does|is|are|should|must|will|would)\s+(?:we\b|{asked})", text)
+             or re.search(r"\b(?:do|are|should|must)\s+you\b|\b(?:is|are)\s+(?:access|use)\b", text)
+             or re.search(rf"(?:\b[a-z]+n't|\bcannot)\s+(?:we\b|you\b|{asked})", text)
+             or STARTS_AS_QUESTION.search(text)
+             or re.search(r"\b(?:can|could|may|should|would|will)\b.*\bneeds?\b", text)
+             or re.search(r"(?:^|[,.;:!?]\s*)who\b|\bwho\s+(?!is\b|are\b)", text))
+    if other:
+        return ["question_unclear: this asks about access, it does not request it"]
+    if permission and says_no:
+        return ["question_unclear: a permission question with a denial word"]
+    polite = re.search(r"\b(?:can|could)\s+(?:we|you)\b|\b(?:will|would)\s+you\b", text)
+    if "?" in text and not permission and not polite:
+        return ["question_unclear: a question mark, but no request for permission"]
+    return []
 
 
 def split_exceptions(request):
@@ -156,6 +190,9 @@ def wording_errors(contract, request, directory):
     others = other_words(contract, request, directory)
     if not says_no and not others & ALLOWING:
         errors.append("action_unclear: request has no allow or denial word")
+    if says_no and others & {"need", "needs"}:
+        errors.append("action_unclear: no need for access is not a denial")
+    errors += question_errors(request, directory, says_no)
     if not says_no and "must" in others:
         errors.append("action_unclear: 'must' is a duty, not permission")
     if not says_no and re.search(rf"\bfrom\s+(?:the\s+)?{re.escape(place)}\b", request,
